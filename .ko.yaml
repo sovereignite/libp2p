@@ -1,0 +1,8 @@
+builds:
+  - id: libp2p-init
+    dir: .
+    main: ./cmd/libp2p-init
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
