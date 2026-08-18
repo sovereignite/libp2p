@@ -13,9 +13,9 @@ record. The `cmd/libp2p-init` binary runs it as a long-lived service and
 exposes the identity over gRPC (`GetIdentity`, `GetTrustDomain`).
 
 Sibling modules
-[`github.com/sovereignite/shared`](https://github.com/sovereignite/shared),
-[`github.com/sovereignite/tpm`](https://github.com/sovereignite/tpm), and
-[`github.com/sovereignite/api`](https://github.com/sovereignite/api) are
+[`github.com/sovereignite/galley`](https://github.com/sovereignite/galley),
+[`github.com/sovereignite/anchor`](https://github.com/sovereignite/anchor), and
+[`github.com/sovereignite/signal`](https://github.com/sovereignite/signal) are
 resolved via local `replace` directives until they are published.
 
 ## Build & test

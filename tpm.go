@@ -16,7 +16,7 @@ import (
 
 	libp2pcrypto "github.com/libp2p/go-libp2p/core/crypto"
 
-	sovereigntpm "github.com/sovereignite/tpm"
+	sovereigntpm "github.com/sovereignite/anchor"
 )
 
 // TPMSigningKeyAdapter wraps a TPM backend public object and implements

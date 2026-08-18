@@ -17,7 +17,7 @@ import (
 	libp2pcrypto "github.com/libp2p/go-libp2p/core/crypto"
 	"github.com/libp2p/go-libp2p/core/peer"
 
-	identity "github.com/sovereignite/libp2p"
+	identity "github.com/sovereignite/hull"
 )
 
 func isListenerClosedError(err error) bool {

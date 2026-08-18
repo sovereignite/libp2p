@@ -1,21 +1,21 @@
-module github.com/sovereignite/libp2p
+module github.com/sovereignite/hull
 
 go 1.26.5
 
-replace github.com/sovereignite/shared => ../shared
+replace github.com/sovereignite/galley => ../galley
 
-replace github.com/sovereignite/tpm => ../tpm
+replace github.com/sovereignite/anchor => ../anchor
 
-replace github.com/sovereignite/api => ../api
+replace github.com/sovereignite/signal => ../signal
 
 require (
 	github.com/godbus/dbus/v5 v5.2.2
 	github.com/ipfs/go-cid v0.6.2
 	github.com/libp2p/go-libp2p/core v0.43.0-rc2
 	github.com/multiformats/go-multibase v0.3.0
-	github.com/sovereignite/api v0.0.0-00010101000000-000000000000
-	github.com/sovereignite/shared v0.0.0-00010101000000-000000000000
-	github.com/sovereignite/tpm v0.0.0-00010101000000-000000000000
+	github.com/sovereignite/anchor v0.0.0-00010101000000-000000000000
+	github.com/sovereignite/galley v0.0.0-00010101000000-000000000000
+	github.com/sovereignite/signal v0.0.0-00010101000000-000000000000
 	google.golang.org/grpc v1.83.0
 	google.golang.org/protobuf v1.36.12
 )

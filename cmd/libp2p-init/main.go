@@ -16,8 +16,8 @@ import (
 	"strings"
 	"syscall"
 
-	pb "github.com/sovereignite/api/v1"
-	identity "github.com/sovereignite/libp2p"
+	pb "github.com/sovereignite/signal/v1"
+	identity "github.com/sovereignite/hull"
 	"google.golang.org/grpc"
 )
 

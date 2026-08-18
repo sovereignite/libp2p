@@ -21,7 +21,7 @@ import (
 	"github.com/libp2p/go-libp2p/core/peer"
 	"github.com/multiformats/go-multibase"
 
-	"github.com/sovereignite/shared"
+	"github.com/sovereignite/galley"
 )
 
 func TestDerivePublicIdentityUsesCanonicalLibp2pKeyCID(t *testing.T) {
