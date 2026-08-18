@@ -2,7 +2,7 @@
 //
 // Copyright (C) 2026 Sovereignite contributors
 
-package libp2p
+package hull
 
 import (
 	"context"
@@ -439,7 +439,7 @@ func TestCloseDoesNotDeleteForeignEndpointReplacement(t *testing.T) {
 	// Use byte-for-byte identical content so cleanup must rely on ownership of
 	// the published inode, not only an attacker-copyable endpoint payload.
 	foreign := append([]byte(nil), service.endpointBytes...)
-	replacement := filepath.Join(config.RuntimeRoot, "foreign-endpoint.json")
+	replacement := filepath.Join(config.RuntimeRoot, "foreign-dock.json")
 	if err := os.WriteFile(replacement, foreign, 0o600); err != nil {
 		_ = service.Close()
 		t.Fatalf("write foreign endpoint replacement: %v", err)

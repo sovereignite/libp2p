@@ -2,7 +2,7 @@
 //
 // Copyright (C) 2026 Sovereignite contributors
 
-package libp2p
+package hull
 
 import (
 	"errors"
@@ -18,7 +18,7 @@ const (
 	DefaultRuntimeRoot = "/run/sovereignite/identity"
 
 	identityStateFilename  = "identity.json"
-	endpointRecordFilename = "endpoint.json"
+	endpointRecordFilename = "dock.json"
 	runtimeLockFilename    = "service.lock"
 )
 

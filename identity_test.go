@@ -2,7 +2,7 @@
 //
 // Copyright (C) 2026 Sovereignite contributors
 
-package libp2p
+package hull
 
 import (
 	"bytes"
@@ -612,12 +612,12 @@ func TestConfigValidateRequiresSafeAbsoluteRoots(t *testing.T) {
 func TestCanonicalTestVectorMatchesDerivePublicIdentity(t *testing.T) {
 	t.Parallel()
 
-	if err := shared.ValidateCanonicalTestVector(); err != nil {
+	if err := galley.ValidateCanonicalTestVector(); err != nil {
 		t.Fatalf("shared canonical test vector invalid: %v", err)
 	}
 
 	pubKey, err := libp2pcrypto.UnmarshalPublicKey(
-		shared.CanonicalTestVectorPublicKeyDER,
+		galley.CanonicalTestVectorPublicKeyDER,
 	)
 	if err != nil {
 		t.Fatalf("unmarshal canonical test vector public key: %v", err)
@@ -628,18 +628,18 @@ func TestCanonicalTestVectorMatchesDerivePublicIdentity(t *testing.T) {
 		t.Fatalf("derive public identity from canonical vector: %v", err)
 	}
 
-	if identity.Name != shared.CanonicalTestVectorIPNS {
+	if identity.Name != galley.CanonicalTestVectorIPNS {
 		t.Fatalf(
 			"canonical IPNS = %q, want %q",
 			identity.Name,
-			shared.CanonicalTestVectorIPNS,
+			galley.CanonicalTestVectorIPNS,
 		)
 	}
-	if identity.PeerID.String() != shared.CanonicalTestVectorPeerID {
+	if identity.PeerID.String() != galley.CanonicalTestVectorPeerID {
 		t.Fatalf(
 			"peer ID = %q, want %q",
 			identity.PeerID,
-			shared.CanonicalTestVectorPeerID,
+			galley.CanonicalTestVectorPeerID,
 		)
 	}
 }

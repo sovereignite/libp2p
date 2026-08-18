@@ -194,7 +194,7 @@ func TestRunServesUntilContextCancellation(t *testing.T) {
 		)
 	}()
 
-	endpointPath := filepath.Join(runtimeRoot, "endpoint.json")
+	endpointPath := filepath.Join(runtimeRoot, "dock.json")
 	deadline := time.Now().Add(2 * time.Second)
 	for {
 		if _, err := os.Stat(endpointPath); err == nil {

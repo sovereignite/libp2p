@@ -2,7 +2,7 @@
 //
 // Copyright (C) 2026 Sovereignite contributors
 
-package libp2p
+package hull
 
 import (
 	"context"
@@ -16,7 +16,7 @@ import (
 
 	libp2pcrypto "github.com/libp2p/go-libp2p/core/crypto"
 
-	sovereigntpm "github.com/sovereignite/anchor"
+	"github.com/sovereignite/anchor"
 )
 
 // TPMSigningKeyAdapter wraps a TPM backend public object and implements
@@ -24,16 +24,16 @@ import (
 type TPMSigningKeyAdapter struct {
 	public    libp2pcrypto.PubKey
 	handle    uint32
-	backend   sovereigntpm.Backend
-	reference sovereigntpm.ObjectReference
+	backend   anchor.Backend
+	reference anchor.ObjectReference
 }
 
 // NewTPMSigningKeyAdapter constructs a signing-key adapter from a TPM backend
 // and its public object. The adapter validates that the handle is persistent
 // and that the public key can be converted to a libp2p key.
 func NewTPMSigningKeyAdapter(
-	backend sovereigntpm.Backend,
-	public sovereigntpm.Public,
+	backend anchor.Backend,
+	public anchor.Public,
 ) (*TPMSigningKeyAdapter, error) {
 	if backend == nil {
 		return nil, errors.New("TPM backend is required")
@@ -55,7 +55,7 @@ func NewTPMSigningKeyAdapter(
 		public:  libp2pKey,
 		handle:  uint32(public.Handle),
 		backend: backend,
-		reference: sovereigntpm.ObjectReference{
+		reference: anchor.ObjectReference{
 			Handle:   public.Handle,
 			Name:     public.Name,
 			Template: public.Template,
@@ -84,9 +84,9 @@ func (a *TPMSigningKeyAdapter) Sign(data []byte) ([]byte, error) {
 	}
 	signature, err := a.backend.Sign(
 		context.Background(),
-		sovereigntpm.SignRequest{
+		anchor.SignRequest{
 			Object:  a.reference,
-			Purpose: sovereigntpm.SignPurposeCertificate,
+			Purpose: anchor.SignPurposeCertificate,
 			Scheme:  a.reference.Template.SigningScheme,
 			Hash:    crypto.SHA256,
 			Payload: data,
