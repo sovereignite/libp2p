@@ -35,7 +35,7 @@ creates group-writable temp directories and the security checks reject them.
   namespace, service account).
 - `.ko.yaml` — ko build entry (`main: ./cmd/libp2p-init`, static,
   `CGO_ENABLED=0`).
-- `os/systemd/sovereignite-libp2p-init.service` — systemd unit.
+- `os/systemd/sovereignite-hull.service` — systemd unit.
 
 ## License
 
